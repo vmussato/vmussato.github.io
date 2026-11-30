@@ -1,82 +1,74 @@
+import type { Metadata } from 'next';
 import { Link } from '@/lib/navigation';
-import { getMarkdownContent, getAllMarkdownSlugs } from "@/lib/markdown";
-import { getTranslations } from 'next-intl/server';
-import LanguageSwitcher from '../../../components/LanguageSwitcher';
+import { getMarkdownContent, getAllMarkdownSlugs } from '@/lib/markdown';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Locale } from '@/i18n.config';
+import { ArrowLeftIcon } from '../../../components/icons';
 
-export async function generateStaticParams() {
-  const slugs = getAllMarkdownSlugs('blog');
-  return slugs.map((slug) => ({
-    slug: slug,
-  }));
+// Sem posts publicados, gera uma página placeholder para que o export estático
+// continue funcionando; ela nunca é linkada (o Blog some do menu).
+const PLACEHOLDER = '_';
+
+export const dynamicParams = false;
+
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const slugs = getAllMarkdownSlugs('blog', params.locale as Locale);
+  return (slugs.length > 0 ? slugs : [PLACEHOLDER]).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; locale: string }>;
+}): Promise<Metadata> {
+  const { slug, locale } = await params;
+  if (slug === PLACEHOLDER) return { robots: { index: false } };
+  const post = await getMarkdownContent('blog', slug, locale as Locale);
+  return { title: post.title, description: post.description };
 }
 
 export default async function BlogPost({
-  params
+  params,
 }: {
-  params: Promise<{ slug: string; locale: string }>
+  params: Promise<{ slug: string; locale: string }>;
 }) {
   const { slug, locale } = await params;
   const currentLocale = locale as Locale;
+  setRequestLocale(currentLocale);
+  const t = await getTranslations({ locale: currentLocale, namespace: 'blog' });
+
+  if (slug === PLACEHOLDER) {
+    return (
+      <div className="mx-auto max-w-3xl px-5 py-16 text-center text-muted">
+        <p>{t('empty')}</p>
+      </div>
+    );
+  }
+
   const post = await getMarkdownContent('blog', slug, currentLocale);
-  const t = await getTranslations({ locale: currentLocale });
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
-      <div className="container mx-auto px-4 py-16">
-        {/* Header/Navigation */}
-        <nav className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-16">
-          <Link locale={currentLocale} href="/" className="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white hover:text-gray-600">
-            {t('nav.portfolio')}
-          </Link>
-          <div className="flex gap-3 sm:gap-6 items-center">
-            <Link locale={currentLocale} href="/blog" className="text-sm sm:text-base text-gray-900 dark:text-white font-semibold">
-              {t('nav.blog')}
-            </Link>
-            <Link locale={currentLocale} href="/projects" className="text-sm sm:text-base text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors">
-              {t('nav.projects')}
-            </Link>
-            <Link locale={currentLocale} href="/contact" className="text-sm sm:text-base text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors">
-              {t('nav.contact')}
-            </Link>
-            <LanguageSwitcher />
-          </div>
-        </nav>
+    <article className="mx-auto max-w-3xl px-5 py-16">
+      <Link
+        href="/blog"
+        className="mb-10 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
+      >
+        <ArrowLeftIcon />
+        {t('backToBlog')}
+      </Link>
 
-        <article className="max-w-4xl mx-auto">
-          <Link
-            locale={currentLocale}
-            href="/blog"
-            className="text-blue-600 dark:text-blue-400 hover:underline mb-8 inline-block"
-          >
-            {t('blog.backToBlog')}
-          </Link>
+      <header className="mb-10 border-b border-line pb-10">
+        <time dateTime={post.date} className="font-mono text-sm text-accent">
+          {new Date(post.date).toLocaleDateString(currentLocale, { dateStyle: 'long', timeZone: 'UTC' })}
+        </time>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl">{post.title}</h1>
+        {post.description && <p className="mt-4 text-lg text-muted">{post.description}</p>}
+      </header>
 
-          <header className="mb-8">
-            <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              {post.title}
-            </h1>
-            <p className="text-gray-500 dark:text-gray-400">
-              {new Date(post.date).toLocaleDateString('pt-BR', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
-            </p>
-          </header>
-
-          <div
-            className="prose prose-lg dark:prose-invert max-w-none
-              prose-headings:text-gray-900 dark:prose-headings:text-white
-              prose-p:text-gray-600 dark:prose-p:text-gray-300
-              prose-a:text-blue-600 dark:prose-a:text-blue-400
-              prose-strong:text-gray-900 dark:prose-strong:text-white
-              prose-code:text-gray-900 dark:prose-code:text-white
-              prose-pre:bg-gray-800 dark:prose-pre:bg-gray-900"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-        </article>
-      </div>
-    </main>
+      <div
+        className="prose prose-invert prose-lg max-w-none prose-headings:tracking-tight prose-a:text-accent prose-code:text-accent prose-pre:border prose-pre:border-line prose-pre:bg-surface"
+        dangerouslySetInnerHTML={{ __html: post.content }}
+      />
+    </article>
   );
 }

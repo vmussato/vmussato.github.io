@@ -1,76 +1,96 @@
 {
+  "meta": {
+    "title": "Vinícius Mussato · Desenvolvedor Fullstack Sênior",
+    "description": "Desenvolvedor Fullstack Sênior com 15 anos de experiência em Angular, TypeScript, Java/Spring Boot e AWS. Disponível para posições remotas."
+  },
   "nav": {
-    "portfolio": "Meu Portfólio",
-    "blog": "Blog",
+    "label": "Navegação principal",
     "projects": "Projetos",
-    "resume": "Currículo",
+    "blog": "Blog",
     "contact": "Contato"
   },
-  "home": {
-    "greeting": "Olá, eu sou Vinícius Mussato",
-    "description": "Desenvolvedor de Software apaixonado por criar soluções inovadoras e eficientes. Especializado em desenvolvimento web moderno, com experiência em React, Next.js, TypeScript e outras tecnologias de ponta.",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "contact": "Contato",
-    "blogTitle": "Blog",
-    "blogDescription": "Confira meus artigos sobre desenvolvimento, tecnologia e melhores práticas",
-    "projectsTitle": "Projetos",
-    "projectsDescription": "Explore meus projetos e veja o que tenho construído"
+  "hero": {
+    "available": "Disponível para posições remotas",
+    "role": "Desenvolvedor Fullstack Sênior",
+    "summary": "Há 15 anos construo aplicações web de ponta a ponta: interfaces em Angular e TypeScript, APIs em Java com Spring Boot e infraestrutura na AWS.",
+    "location": "São Paulo, Brasil · trabalho remoto",
+    "ctaContact": "Entrar em contato"
   },
-  "blog": {
-    "title": "Blog",
-    "subtitle": "Artigos sobre desenvolvimento, tecnologia e melhores práticas",
-    "readMore": "Ler mais",
-    "backToHome": "← Voltar para Home",
-    "backToBlog": "← Voltar para Blog"
+  "stats": {
+    "years": { "label": "Experiência", "value": "15 anos" },
+    "stack": { "label": "Stack principal", "value": "Angular · Java · AWS" },
+    "remote": { "label": "Modelo de trabalho", "value": "Remoto, times internacionais" }
   },
-  "projects": {
-    "title": "Projetos",
-    "subtitle": "Confira alguns dos projetos que desenvolvi",
-    "viewProject": "Ver Projeto",
-    "backToHome": "← Voltar para Home",
-    "backToProjects": "← Voltar para Projetos",
-    "technologies": "Tecnologias"
+  "about": {
+    "eyebrow": "Sobre",
+    "title": "Do front-end ao back-end",
+    "p1": "Sou desenvolvedor fullstack com 15 anos de experiência. No front-end, trabalho com Angular e TypeScript; no back-end, com Java e Spring Boot; e uso a AWS para colocar tudo em produção. Tenho a certificação AWS Certified Cloud Practitioner.",
+    "p2": "Hoje trabalho remotamente em um time internacional e procuro minha próxima oportunidade remota como desenvolvedor front-end Angular, back-end Java ou fullstack."
   },
-  "resume": {
-    "title": "Currículo",
-    "subtitle": "Faça o download do meu currículo em diferentes idiomas",
-    "downloadBtn": "Baixar Currículo",
-    "portuguese": "Português",
-    "english": "Inglês",
-    "spanish": "Espanhol",
-    "fileSize": "PDF - {size}",
-    "lastUpdated": "Última atualização: {date}",
-    "description": "Meu currículo contém informações detalhadas sobre minha experiência profissional, educação, habilidades técnicas e projetos. Escolha o idioma de sua preferência para fazer o download.",
-    "backToHome": "← Voltar para Home"
-  },
-  "contact": {
-    "title": "Contato",
-    "subtitle": "Estes são os principais canais para falar comigo sobre oportunidades, projetos, colaboração e tecnologia.",
-    "availability": "Prefiro receber o primeiro contato por email ou LinkedIn. Se quiser, posso incluir telefone e WhatsApp assim que esses dados forem adicionados ao projeto.",
-    "backToHome": "← Voltar para Home",
+  "experience": {
+    "eyebrow": "Carreira",
+    "title": "Experiência",
+    "current": "Atual",
+    "remote": "Remoto",
+    "via": "via {company}",
     "items": {
-      "email": {
-        "label": "Email"
-      },
-      "phone": {
-        "label": "Telefone"
-      },
-      "linkedin": {
-        "label": "LinkedIn"
-      },
-      "github": {
-        "label": "GitHub"
-      },
-      "website": {
-        "label": "Site"
-      },
-      "location": {
-        "label": "Localização"
+      "druid": {
+        "role": "Desenvolvedor Fullstack Sênior",
+        "description": "Desenvolvimento fullstack em um time internacional, em regime 100% remoto."
       }
     }
   },
+  "skills": {
+    "eyebrow": "Habilidades",
+    "title": "Tecnologias com que trabalho",
+    "certification": "Certificação",
+    "groups": {
+      "frontend": "Front-end",
+      "backend": "Back-end",
+      "cloud": "Cloud e DevOps"
+    }
+  },
+  "projects": {
+    "eyebrow": "Portfólio",
+    "title": "Projetos",
+    "subtitle": "Projetos pessoais em que estou trabalhando.",
+    "seeAll": "Ver todos",
+    "empty": "Novos projetos em breve.",
+    "viewDetails": "Ver detalhes",
+    "viewGithub": "Ver no GitHub",
+    "viewDemo": "Ver demo",
+    "backToProjects": "Voltar para projetos"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Artigos sobre desenvolvimento, arquitetura e carreira.",
+    "empty": "Nenhum artigo publicado ainda.",
+    "readMore": "Ler artigo",
+    "backToBlog": "Voltar para o blog"
+  },
+  "cta": {
+    "title": "Vamos conversar?",
+    "text": "Estou aberto a oportunidades remotas. O jeito mais rápido de falar comigo é por email ou LinkedIn.",
+    "otherChannels": "Outros canais"
+  },
+  "contact": {
+    "title": "Contato",
+    "subtitle": "Para oportunidades, projetos ou só para trocar uma ideia sobre tecnologia.",
+    "availability": "Prefiro o primeiro contato por email ou LinkedIn.",
+    "locationValue": "São Paulo, Brasil · trabalho remoto",
+    "items": {
+      "email": "Email",
+      "linkedin": "LinkedIn",
+      "whatsapp": "WhatsApp",
+      "phone": "Telefone",
+      "github": "GitHub",
+      "location": "Localização"
+    }
+  },
+  "footer": {
+    "location": "São Paulo, Brasil"
+  },
   "common": {
-    "profileAlt": "Foto de perfil"
+    "profileAlt": "Foto de Vinícius Mussato"
   }
 }

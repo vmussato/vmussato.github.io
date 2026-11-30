@@ -1,56 +1,47 @@
 'use client';
 
-import { useParams } from 'next/navigation';
 import { useTransition } from 'react';
+import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from '@/lib/navigation';
 import { locales, localeNames, type Locale } from '@/i18n.config';
-import { BrazilFlag, SpainFlag, USAFlag } from './flags';
 
-const flagComponents: Record<Locale, React.FC<{ size?: number; className?: string }>> = {
-  'pt-BR': BrazilFlag,
-  'en': USAFlag,
-  'es': SpainFlag
+const shortNames: Record<Locale, string> = {
+  'pt-BR': 'PT',
+  en: 'EN',
+  es: 'ES',
 };
 
 export default function LanguageSwitcher() {
-  const params = useParams();
+  const currentLocale = useLocale() as Locale;
   const pathname = usePathname();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const currentLocale = (params.locale as Locale) || 'pt-BR';
 
-  const handleLanguageChange = (newLocale: Locale) => {
-    if (newLocale === currentLocale) {
-      return;
-    }
-
-    startTransition(() => {
-      router.replace(pathname, { locale: newLocale });
-    });
+  const change = (locale: Locale) => {
+    if (locale === currentLocale) return;
+    startTransition(() => router.replace(pathname, { locale }));
   };
 
   return (
-    <div className="flex gap-1">
+    <div className="flex items-center rounded-lg border border-line p-0.5" role="group" aria-label="Idioma / Language">
       {locales.map((locale) => {
-        const isActive = currentLocale === locale;
-        const FlagComponent = flagComponents[locale];
-
+        const active = locale === currentLocale;
         return (
           <button
             key={locale}
             type="button"
-            onClick={() => handleLanguageChange(locale)}
-            disabled={isPending || isActive}
-            className={`p-2 rounded-md text-lg transition-all transform hover:scale-110 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
-              isActive
-                ? 'bg-gray-800 dark:bg-white shadow-lg ring-2 ring-blue-500'
-                : 'bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600'
-            }`}
+            lang={locale}
+            onClick={() => change(locale)}
+            disabled={isPending}
+            aria-pressed={active}
             title={localeNames[locale]}
-            aria-label={`Mudar idioma para ${localeNames[locale]}`}
-            aria-pressed={isActive}
+            className={`rounded-md px-2 py-1 text-xs font-semibold tracking-wide transition-colors ${
+              active
+                ? 'bg-accent text-accent-ink'
+                : 'text-muted hover:text-ink cursor-pointer'
+            }`}
           >
-            <FlagComponent size={24} />
+            {shortNames[locale]}
           </button>
         );
       })}
